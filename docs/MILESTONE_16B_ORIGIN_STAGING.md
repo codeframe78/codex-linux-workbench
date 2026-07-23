@@ -1,6 +1,6 @@
 # Milestone 16B: Webuzo Origin-Only Staging
 
-- Status: Complete with an approval-gated TLS exception
+- Status: Complete; origin staging and trusted TLS verified
 - Date: 2026-07-22
 - Source commit: `60a5be7f12b5f5ee84b968d1c72b129819831dd3`
 - Public DNS changes: None
@@ -62,7 +62,7 @@ approved document root. Webuzo regenerated the VirtualHost, Apache syntax
 passed, and the accidental nested directory was confirmed empty before being
 removed. No Webuzo-generated configuration was edited manually.
 
-## TLS exception
+## TLS repair
 
 The create-domain request explicitly disabled Let's Encrypt issuance. Webuzo
 nevertheless generated and attached a new self-signed placeholder certificate
@@ -73,19 +73,20 @@ certificate operation.
 The pre-change Restic snapshot was inspected without restoring live files. It
 contains the prior certificate, chain, and matching private key; the
 certificate covers the approved hostname and remains valid through
-2026-10-17. They are recoverable. They have not been installed because SSL
-installation or replacement requires a separate exact owner approval.
+2026-10-17. After separate exact owner approval, the certificate, chain, and
+key were restored into a root-only temporary directory and revalidated before
+installation. Webuzo's supported `install_cert` action installed them only for
+the QuireForge hostname and reloaded the managed Apache configuration.
 
-Consequences until that approval:
+The live certificate matches the recovered certificate, the key matches, the
+hostname is covered, and ordinary trusted OpenSSL and curl validation pass.
+The temporary certificate directory was removed. The repair did not change
+the application artifact, local DNS, apex certificate, webmail certificate,
+or generated VirtualHost syntax.
 
-- origin content validation succeeds only when the known self-signed staging
-  exception is accepted;
-- ordinary trusted origin TLS validation correctly fails;
-- Cloudflare Full (Strict) production activation must not proceed; and
-- Milestone 16C remains blocked at its SSL approval gate.
-
-There is no public impact because no Cloudflare DNS record exposes the staging
-hostname.
+Certificate renewal behavior must still be revalidated before production
+activation. No renewal, issuance, or revocation operation was performed during
+the repair, and no Cloudflare DNS record exposes the staging hostname.
 
 ## Artifact and deployment
 
@@ -106,19 +107,24 @@ temporary staging directory was removed after validation.
 
 ## Backup and rollback evidence
 
-Three encrypted Restic checkpoints protect the milestone without recording
+Five encrypted Restic checkpoints protect the milestone without recording
 secret values in this repository:
 
 1. a pre-change server/Webuzo snapshot before any mutation;
 2. a pre-deployment snapshot after domain creation and before artifact
    promotion; and
 3. a post-deployment snapshot containing the deployed artifact and relevant
-   Webuzo state.
+   Webuzo state;
+4. a pre-TLS-repair snapshot preserving the self-signed placeholder and
+   certificate configuration; and
+5. a post-TLS-repair snapshot containing the trusted certificate and deployed
+   artifact.
 
-The post-deployment snapshot was restored into a root-only temporary directory.
-Its artifact manifest matched the deployed build exactly. A full Restic
-repository data check reported no errors, and the temporary restore directory
-was removed.
+The post-deployment snapshot was restored into a root-only temporary directory,
+and its artifact manifest matched the deployed build exactly. The post-repair
+snapshot was separately restored and matched the live certificate, private-key
+public identity, and artifact. Full Restic repository data checks reported no
+errors, and both temporary restore directories were removed.
 
 Before public DNS exists, content rollback restores the empty pre-deployment
 document root from the retained snapshot and revalidates Apache and unaffected
@@ -143,15 +149,16 @@ under 15 minutes.
   hostname.
 - The master apex, master `www`, and public status site remained healthy.
 - Cloudflare still reports zero public records for the QuireForge hostname.
-- Trusted origin TLS remains the one documented exception.
+- Trusted TLS passes on all 14 routes with OpenSSL verification `0 (ok)`.
+- The live certificate covers the approved hostname and remains valid through
+  2026-10-17.
 
 ## Remaining approval gates
 
-The next safe action is a separately approved Webuzo SSL operation that either
-installs the recoverable valid certificate or adopts another documented
-origin-certificate method. After trusted origin TLS passes, owner review and a
-separate Milestone 16C production approval are still required before creating
-the single proxied Cloudflare DNS record, enabling public traffic, adding HSTS,
-or treating the site as production.
+Owner review and a separate Milestone 16C production approval are still
+required before creating the single proxied Cloudflare DNS record, enabling
+public traffic, adding HSTS, or treating the site as production. Certificate
+coverage, remaining validity, and Webuzo renewal behavior must be revalidated
+immediately before that activation.
 
 Git push and pull-request creation also remain unapproved.

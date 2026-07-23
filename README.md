@@ -82,10 +82,9 @@ unsupported generic configuration, plugin enablement, connector installation
 RPCs, MCP management, and repair paths stay unavailable.
 Webuzo is the selected static origin host, with Cloudflare retained as the DNS,
 TLS, and cache edge. The reviewed static site is deployed only to isolated
-origin staging. It is not public because no Cloudflare DNS record exists, and
-trusted origin TLS remediation remains separately approval-gated. There is no
-application package to install yet. The repository and development activity
-remain private.
+origin staging, where trusted hostname TLS now passes. It is not public because
+no Cloudflare DNS record exists. There is no application package to install
+yet. The repository and development activity remain private.
 
 ## Project status
 
@@ -93,8 +92,9 @@ remain private.
 - Installation: not available before the packaging milestone.
 - Website: the Astro site builds, passes local responsive/accessibility checks,
   and is deployed to origin-only Webuzo staging for
-  `https://quireforge.jamesjennison.net`. It is not publicly activated; trusted
-  origin TLS and Cloudflare DNS remain approval-gated.
+  `https://quireforge.jamesjennison.net`, with trusted origin TLS verified. It
+  is not publicly activated; Cloudflare DNS and production acceptance remain
+  approval-gated.
 - Integration support: runtime compatibility retains Codex CLI 0.144.6
   fixtures and now includes a reviewed 0.145.0 integration schema subset.
   Account status and Codex-managed authentication are implemented; the 13A

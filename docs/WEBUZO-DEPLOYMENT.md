@@ -1,7 +1,7 @@
 # Webuzo Deployment
 
-Status: origin-only staging deployed; trusted origin SSL remediation, public
-DNS, Cloudflare activation, production acceptance, and push remain separately
+Status: origin-only staging and trusted origin TLS verified; public DNS,
+Cloudflare activation, production acceptance, and push remain separately
 approval-gated.
 
 ## Verified origin-staging state
@@ -17,14 +17,14 @@ Read-only discovery on 2026-07-22 established:
 | Webuzo user | `jamesjen` |
 | Document root | `/home/jamesjen/quireforge.jamesjennison.net`; Webuzo-confirmed and isolated |
 | Origin artifact | 26-file Astro static build deployed from the approved source commit |
-| Origin certificate | Webuzo attached a self-signed placeholder despite issuance being disabled; the prior valid matching certificate, chain, and key remain recoverable from the pre-change Restic snapshot but are not installed |
+| Origin certificate | Prior valid certificate, chain, and matching key recovered from encrypted backup and installed through Webuzo after separate approval; trusted hostname validation passes and coverage remains valid through 2026-10-17 |
 | Cloudflare | Active zone, Full (Strict), universal wildcard edge coverage, no QuireForge record |
 | Cloudflare minimum TLS | TLS 1.0 zone setting; any zone-wide hardening requires separate cross-site approval |
-| Backups | Scheduled Restic units active; pre-change, pre-deploy, and post-deploy snapshots verified, including a successful artifact restore and full repository check |
+| Backups | Scheduled Restic units active; pre-change, pre-deploy, post-deploy, pre-TLS-repair, and post-TLS-repair snapshots verified, including successful certificate/artifact restores and full repository checks |
 
 There is still no public QuireForge deployment. Cloudflare has no record for the
-hostname, and trusted origin TLS must be resolved before Full (Strict)
-production activation.
+hostname. Certificate validity and renewal behavior must be revalidated before
+Full (Strict) production activation.
 
 ## Build contract
 
@@ -66,8 +66,9 @@ After separate approval, Milestone 16B:
     links, query strings, artifact integrity, permissions, restore, and
     unaffected public sites.
 
-[Milestone 16B](MILESTONE_16B_ORIGIN_STAGING.md) records the validation and the
-approval-gated self-signed origin-certificate exception.
+[Milestone 16B](MILESTONE_16B_ORIGIN_STAGING.md) records the deployment,
+self-signed certificate side effect, separately approved Webuzo repair, and
+trusted origin validation.
 
 The Webuzo-generated dormant `www` or mail aliases receive no Cloudflare DNS
 records. The artifact permits only the approved QuireForge host and leaves
@@ -77,10 +78,11 @@ ACME validation paths under Webuzo control.
 
 After separate staging acceptance and production approval:
 
-1. Obtain explicit approval for the chosen origin-certificate operation, then
-   require trusted hostname coverage before proceeding. Revalidate certificate
-   ownership and renewal, backup, artifact
-   manifest, destination, rollback, and unaffected master/status/player sites.
+1. Revalidate the installed certificate's hostname coverage, remaining
+   validity, ownership, and renewal behavior, plus backup, artifact manifest,
+   destination, rollback, and unaffected master/status/player sites. Any new
+   issuance, replacement, renewal, or revocation remains separately
+   approval-gated.
 2. Create one proxied Cloudflare DNS record for
    `quireforge.jamesjennison.net`, targeting the existing Webuzo origin without
    exposing a new service port.

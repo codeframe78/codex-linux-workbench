@@ -23,10 +23,11 @@ released a usable application.
   management, scoped local-DNS reconciliation, artifact-manifest promotion,
   route/header/redirect validation, and verified Restic restore. No public DNS
   or Cloudflare setting was changed.
-- A documented approval-gated TLS exception after Webuzo attached a self-signed
-  placeholder despite certificate issuance being disabled; the prior valid
-  certificate, chain, and matching key remain recoverable from the pre-change
-  encrypted backup and have not been installed.
+- A documented and repaired TLS exception after Webuzo attached a self-signed
+  placeholder despite certificate issuance being disabled; after separate
+  approval, the prior valid certificate, chain, and matching key were recovered
+  from encrypted backup and installed through Webuzo. Trusted origin validation
+  now passes without changing public DNS or Cloudflare.
 - Sanitized owner-mediated Cloudflare account audit covering the Free plan,
   Workers & Pages availability, DNS, managed TLS, and security settings.
 - ADR 0006 selecting Cloudflare Pages as the production website host and
