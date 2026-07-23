@@ -18,6 +18,15 @@ released a usable application.
 - Webuzo static-hosting architecture, isolated deployment/rollback planning,
   and an Apache-compatible artifact policy that supersede the unimplemented
   Cloudflare Pages deployment plan.
+- Origin-only Webuzo staging for the private-safe 26-file static artifact,
+  including the isolated approved document root, supported Webuzo domain
+  management, scoped local-DNS reconciliation, artifact-manifest promotion,
+  route/header/redirect validation, and verified Restic restore. No public DNS
+  or Cloudflare setting was changed.
+- A documented approval-gated TLS exception after Webuzo attached a self-signed
+  placeholder despite certificate issuance being disabled; the prior valid
+  certificate, chain, and matching key remain recoverable from the pre-change
+  encrypted backup and have not been installed.
 - Sanitized owner-mediated Cloudflare account audit covering the Free plan,
   Workers & Pages availability, DNS, managed TLS, and security settings.
 - ADR 0006 selecting Cloudflare Pages as the production website host and

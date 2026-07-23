@@ -81,15 +81,20 @@ new turns. URLs, skill paths, MCP names, and `app://` paths remain native-only;
 unsupported generic configuration, plugin enablement, connector installation
 RPCs, MCP management, and repair paths stay unavailable.
 Webuzo is the selected static origin host, with Cloudflare retained as the DNS,
-TLS, and cache edge. The site has not been deployed and there is no application
-package to install yet. The repository and development activity remain private.
+TLS, and cache edge. The reviewed static site is deployed only to isolated
+origin staging. It is not public because no Cloudflare DNS record exists, and
+trusted origin TLS remediation remains separately approval-gated. There is no
+application package to install yet. The repository and development activity
+remain private.
 
 ## Project status
 
 - Supported distributions: none yet; Ubuntu support is being evaluated.
 - Installation: not available before the packaging milestone.
-- Website: the Astro site builds and passes local responsive/accessibility
-  checks for `https://quireforge.jamesjennison.net`; it is not deployed.
+- Website: the Astro site builds, passes local responsive/accessibility checks,
+  and is deployed to origin-only Webuzo staging for
+  `https://quireforge.jamesjennison.net`. It is not publicly activated; trusted
+  origin TLS and Cloudflare DNS remain approval-gated.
 - Integration support: runtime compatibility retains Codex CLI 0.144.6
   fixtures and now includes a reviewed 0.145.0 integration schema subset.
   Account status and Codex-managed authentication are implemented; the 13A
@@ -136,6 +141,7 @@ package to install yet. The repository and development activity remain private.
 - [Webuzo deployment](docs/WEBUZO-DEPLOYMENT.md)
 - [Webuzo static-hosting decision](docs/DECISIONS/0024-webuzo-static-website-hosting.md)
 - [Milestone 16A website reconciliation](docs/MILESTONE_16A_WEBSITE_RECONCILIATION.md)
+- [Milestone 16B origin-only staging](docs/MILESTONE_16B_ORIGIN_STAGING.md)
 - [Website architecture](docs/WEBSITE.md)
 - [Building](docs/BUILDING.md)
 - [Testing](docs/TESTING.md)

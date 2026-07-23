@@ -104,7 +104,7 @@ feature prerequisites before that control is implemented.
 |        13 | Integration discovery and compatibility                           | Very large   | Complete through 13B; verified locally                              |
 |        14 | Integration Center and installation workflows                     | Very large   | Complete through 14C; merged and verified on `main`                 |
 |        15 | File previews and desktop integration                             | Large        | Planned                                                             |
-|        16 | Complete Webuzo-hosted static website                              | Very large   | 16A complete locally; 16B origin staging approval-gated               |
+|        16 | Complete Webuzo-hosted static website                              | Very large   | 16B origin staging deployed; trusted TLS and 16C production approval-gated |
 |        17 | Scheduled tasks and advanced supported features                   | Medium–Large | Planned/dependency-gated                                            |
 |        18 | Agent-directed model and reasoning selection                      | Large        | Planned/dependency-gated                                            |
 |        19 | Security, accessibility, and performance hardening                | Very large   | Planned                                                             |
@@ -553,13 +553,16 @@ retains the approved design, removes private repository/activity links,
 supersedes the unimplemented Cloudflare Pages plan, and produces a verified
 Apache-compatible static artifact.
 
-Milestone 16B separately creates the exact Webuzo subdomain and isolated
-document root after approval, verifies backup and origin SSL, and deploys only
-to origin-only staging with no public DNS. Milestone 16C separately activates
-the one approved proxied Cloudflare hostname after owner review, then performs
-production-origin, responsive, accessibility, performance, header, artifact,
-backup, and rollback validation. Each submilestone retains its own approval and
-rollback gate.
+Milestone 16B created the exact Webuzo subdomain and isolated document root,
+verified backup and restore behavior, and deployed the reviewed artifact only
+to origin staging with no public DNS. Webuzo attached a self-signed placeholder
+certificate despite issuance being disabled; installing the recoverable valid
+certificate or selecting another origin-certificate method remains a separate
+owner approval gate. Milestone 16C separately activates the one approved
+proxied Cloudflare hostname only after trusted origin TLS and owner review,
+then performs production-origin, responsive, accessibility, performance,
+header, artifact, backup, and rollback validation. Each submilestone retains
+its own approval and rollback gate.
 
 ### 17 — Scheduled Tasks and Advanced Features
 
