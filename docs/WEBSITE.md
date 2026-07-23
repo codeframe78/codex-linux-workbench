@@ -82,9 +82,11 @@ artifact. Its Apache `.htaccess`:
 - uses `no-transform` for HTML so Cloudflare does not inject scripts that would
   conflict with the reviewed CSP.
 
-HSTS remains absent until live origin and edge HTTPS validation succeeds. No
-custom VirtualHost configuration is expected.
+Live origin and edge HTTPS validation succeeded during Milestone 16C. The
+artifact now sets domain-scoped HSTS with a one-year maximum age and
+intentionally omits `includeSubDomains` and `preload`. No custom VirtualHost
+configuration is used.
 
 See [the Webuzo deployment plan](WEBUZO-DEPLOYMENT.md),
 [ADR 0024](DECISIONS/0024-webuzo-static-website-hosting.md), and the
-[historical Cloudflare Pages audit](CLOUDFLARE-PAGES-CAPABILITY-AUDIT.md).
+[Milestone 16C production report](MILESTONE_16C_PRODUCTION_ACTIVATION.md).

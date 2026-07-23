@@ -755,10 +755,10 @@ private; GitHub Pages and Cloudflare Pages remain disabled. The deployment
 workflow builds outside public storage, records a per-file artifact manifest,
 uses origin-only staging, applies a version-controlled Apache `.htaccess`, and
 promotes only an exact approved artifact to the Webuzo-reported document root.
-Domain creation, staging, DNS cutover, and production remain independently
-approval-gated and recoverable. The generated
-artifact is checked for routes, links, assets, canonical metadata, disclaimers,
-inline code, and version-controlled headers before browser tests exercise its
+Domain creation, staging, and the one-record DNS cutover completed through
+separate approvals and remain independently recoverable. The generated artifact
+is checked for routes, links, assets, canonical metadata, disclaimers, inline
+code, and version-controlled headers before browser tests exercise its
 desktop/mobile structure, themes, overflow, and accessibility baseline.
 
 ## Testing seams

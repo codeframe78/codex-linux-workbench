@@ -104,7 +104,7 @@ feature prerequisites before that control is implemented.
 |        13 | Integration discovery and compatibility                           | Very large   | Complete through 13B; verified locally                              |
 |        14 | Integration Center and installation workflows                     | Very large   | Complete through 14C; merged and verified on `main`                 |
 |        15 | File previews and desktop integration                             | Large        | Planned                                                             |
-|        16 | Complete Webuzo-hosted static website                              | Very large   | 16B origin staging and trusted TLS complete; 16C production approval-gated |
+|        16 | Complete Webuzo-hosted static website                              | Very large   | Complete through 16C; public production active; certificate renewal follow-up |
 |        17 | Scheduled tasks and advanced supported features                   | Medium–Large | Planned/dependency-gated                                            |
 |        18 | Agent-directed model and reasoning selection                      | Large        | Planned/dependency-gated                                            |
 |        19 | Security, accessibility, and performance hardening                | Very large   | Planned                                                             |
@@ -560,10 +560,13 @@ certificate despite issuance being disabled; after separate owner approval,
 the valid certificate, chain, and matching key were recovered from encrypted
 backup and installed through Webuzo. Trusted origin validation now passes.
 Milestone 16C separately activates the one approved proxied Cloudflare hostname
-only after certificate renewal review and owner approval, then performs
-production-origin, responsive, accessibility, performance, header, artifact,
-backup, and rollback validation. Each submilestone retains its own approval and
-rollback gate.
+after certificate review and owner approval, then performs production-origin,
+responsive, accessibility, performance, header, artifact, backup, and rollback
+validation. That activation is complete: public DNS, Full (Strict), scoped
+HSTS, live route/accessibility checks, 100/100/100/100 mobile and desktop
+Lighthouse results, and post-launch restore verification all passed. Automatic
+origin-certificate renewal enrollment remains a separately approval-gated
+operational follow-up.
 
 ### 17 — Scheduled Tasks and Advanced Features
 

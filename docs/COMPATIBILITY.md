@@ -19,7 +19,7 @@ the real toolchain rather than inferred from documentation alone:
 | Application identifier         | `io.github.codeframe78.QuireForge`         | Verified as the running GTK/D-Bus application identity on Wayland                          |
 | XDG directory leaf             | `quireforge`                               | Verified with isolated temporary XDG data; no personal persistent application data created |
 | GitHub repository              | `James-Jennison/quireforge`                | Private source location; not a public website link                                         |
-| Production website             | `https://quireforge.jamesjennison.net`     | Confirmed target; no public DNS or deployment                                              |
+| Production website             | `https://quireforge.jamesjennison.net`     | Public through the approved Webuzo origin and proxied Cloudflare record                     |
 | Website host                   | Webuzo-managed Apache behind Cloudflare    | Architecture approved; domain, document root, and staging remain approval-gated             |
 
 Tauri, Cargo, React, TypeScript, Vite, and Astro configuration now consume the

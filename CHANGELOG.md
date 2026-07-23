@@ -28,6 +28,12 @@ released a usable application.
   approval, the prior valid certificate, chain, and matching key were recovered
   from encrypted backup and installed through Webuzo. Trusted origin validation
   now passes without changing public DNS or Cloudflare.
+- Approved production activation at
+  `https://quireforge.jamesjennison.net` using one proxied Cloudflare record,
+  Full (Strict) origin validation, domain-scoped HSTS, immutable hashed-asset
+  caching, verified backup/restore, and public desktop/mobile quality checks.
+  No `www`, mail, wildcard, analytics, public source, or unrelated DNS record
+  was added.
 - Sanitized owner-mediated Cloudflare account audit covering the Free plan,
   Workers & Pages availability, DNS, managed TLS, and security settings.
 - ADR 0006 selecting Cloudflare Pages as the production website host and
@@ -49,8 +55,8 @@ released a usable application.
 - Deterministic website type, lint, format, unit, artifact, route, responsive,
   theme, and axe-core accessibility checks in local scripts and minimum-
   permission GitHub Actions.
-- Cloudflare Pages security headers with a strict static-site content policy;
-  HSTS remains intentionally deferred until live HTTPS is verified.
+- Strict Apache/Cloudflare security headers with a static-site content policy
+  and domain-scoped HSTS enabled only after live origin and edge HTTPS passed.
 - A private-safe public content model that removes source, issues, releases,
   contribution workflows, detailed milestones, and development activity from
   the generated website while preserving all established routes.

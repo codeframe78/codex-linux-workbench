@@ -81,20 +81,20 @@ new turns. URLs, skill paths, MCP names, and `app://` paths remain native-only;
 unsupported generic configuration, plugin enablement, connector installation
 RPCs, MCP management, and repair paths stay unavailable.
 Webuzo is the selected static origin host, with Cloudflare retained as the DNS,
-TLS, and cache edge. The reviewed static site is deployed only to isolated
-origin staging, where trusted hostname TLS now passes. It is not public because
-no Cloudflare DNS record exists. There is no application package to install
-yet. The repository and development activity remain private.
+TLS, and cache edge. The reviewed static site is publicly deployed at
+`https://quireforge.jamesjennison.net` through the approved proxied Cloudflare
+record, with trusted edge and origin TLS. There is no application package to
+install yet. The repository and development activity remain private.
 
 ## Project status
 
 - Supported distributions: none yet; Ubuntu support is being evaluated.
 - Installation: not available before the packaging milestone.
 - Website: the Astro site builds, passes local responsive/accessibility checks,
-  and is deployed to origin-only Webuzo staging for
-  `https://quireforge.jamesjennison.net`, with trusted origin TLS verified. It
-  is not publicly activated; Cloudflare DNS and production acceptance remain
-  approval-gated.
+  and is publicly deployed at `https://quireforge.jamesjennison.net` through
+  Webuzo and Cloudflare. Live desktop/mobile accessibility and Lighthouse
+  validation pass; automatic origin-certificate renewal remains an operational
+  follow-up.
 - Integration support: runtime compatibility retains Codex CLI 0.144.6
   fixtures and now includes a reviewed 0.145.0 integration schema subset.
   Account status and Codex-managed authentication are implemented; the 13A
@@ -142,6 +142,7 @@ yet. The repository and development activity remain private.
 - [Webuzo static-hosting decision](docs/DECISIONS/0024-webuzo-static-website-hosting.md)
 - [Milestone 16A website reconciliation](docs/MILESTONE_16A_WEBSITE_RECONCILIATION.md)
 - [Milestone 16B origin-only staging](docs/MILESTONE_16B_ORIGIN_STAGING.md)
+- [Milestone 16C production activation](docs/MILESTONE_16C_PRODUCTION_ACTIVATION.md)
 - [Website architecture](docs/WEBSITE.md)
 - [Building](docs/BUILDING.md)
 - [Testing](docs/TESTING.md)

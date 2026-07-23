@@ -155,10 +155,10 @@ under 15 minutes.
 
 ## Remaining approval gates
 
-Owner review and a separate Milestone 16C production approval are still
-required before creating the single proxied Cloudflare DNS record, enabling
-public traffic, adding HSTS, or treating the site as production. Certificate
-coverage, remaining validity, and Webuzo renewal behavior must be revalidated
-immediately before that activation.
+The owner subsequently approved and completed
+[Milestone 16C](MILESTONE_16C_PRODUCTION_ACTIVATION.md): the single proxied
+Cloudflare record, public validation, and scoped HSTS are active. Automatic
+origin-certificate renewal enrollment remains a separately approval-gated
+follow-up.
 
 Git push and pull-request creation also remain unapproved.

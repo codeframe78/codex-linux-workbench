@@ -1,7 +1,7 @@
 # Webuzo Deployment
 
-Status: origin-only staging and trusted origin TLS verified; public DNS,
-Cloudflare activation, production acceptance, and push remain separately
+Status: production active through Webuzo and one proxied Cloudflare record;
+origin-certificate renewal enrollment and push remain separately
 approval-gated.
 
 ## Verified origin-staging state
@@ -10,21 +10,21 @@ Read-only discovery on 2026-07-22 established:
 
 | Surface | Verified state |
 | --- | --- |
-| Public hostname | `quireforge.jamesjennison.net` is approved but has no Cloudflare DNS record |
+| Public hostname | `https://quireforge.jamesjennison.net`; one proxied Cloudflare A record |
 | Webuzo | Version 4.7.4; approved subdomain exists under `jamesjen` |
 | Site server | Apache 2.4.68 on ports 80/443 |
 | Webuzo panel | Its separate Nginx listener does not proxy project sites |
 | Webuzo user | `jamesjen` |
 | Document root | `/home/jamesjen/quireforge.jamesjennison.net`; Webuzo-confirmed and isolated |
-| Origin artifact | 26-file Astro static build deployed from the approved source commit |
+| Origin artifact | 26-file HSTS-enabled Astro static build deployed from the approved source |
 | Origin certificate | Prior valid certificate, chain, and matching key recovered from encrypted backup and installed through Webuzo after separate approval; trusted hostname validation passes and coverage remains valid through 2026-10-17 |
-| Cloudflare | Active zone, Full (Strict), universal wildcard edge coverage, no QuireForge record |
+| Cloudflare | Active zone, one proxied QuireForge record, Full (Strict), Always Use HTTPS, universal wildcard edge coverage |
 | Cloudflare minimum TLS | TLS 1.0 zone setting; any zone-wide hardening requires separate cross-site approval |
-| Backups | Scheduled Restic units active; pre-change, pre-deploy, post-deploy, pre-TLS-repair, and post-TLS-repair snapshots verified, including successful certificate/artifact restores and full repository checks |
+| Backups | Scheduled Restic units active; staging, TLS-repair, pre-launch, and production checkpoints verified through certificate/artifact restores and full repository checks |
 
-There is still no public QuireForge deployment. Cloudflare has no record for the
-hostname. Certificate validity and renewal behavior must be revalidated before
-Full (Strict) production activation.
+The public site is active. The origin certificate is valid through 2026-10-17,
+but it is manually installed and has no current matching ACME directory.
+Automatic renewal enrollment is the remaining SSL operations follow-up.
 
 ## Build contract
 
@@ -74,25 +74,22 @@ The Webuzo-generated dormant `www` or mail aliases receive no Cloudflare DNS
 records. The artifact permits only the approved QuireForge host and leaves
 ACME validation paths under Webuzo control.
 
-## Milestone 16C production procedure
+## Completed Milestone 16C production procedure
 
-After separate staging acceptance and production approval:
+After separate staging acceptance and production approval, Milestone 16C:
 
-1. Revalidate the installed certificate's hostname coverage, remaining
-   validity, ownership, and renewal behavior, plus backup, artifact manifest,
-   destination, rollback, and unaffected master/status/player sites. Any new
-   issuance, replacement, renewal, or revocation remains separately
-   approval-gated.
-2. Create one proxied Cloudflare DNS record for
-   `quireforge.jamesjennison.net`, targeting the existing Webuzo origin without
-   exposing a new service port.
-3. Verify Full (Strict) TLS, canonical behavior, headers, every route, custom
-   404, Cloudflare cache behavior, and the absence of edge script injection.
-4. Run mobile and desktop Lighthouse, accessibility, responsive, and link
-   checks against production.
-5. Add HSTS to the site artifact only after HTTPS succeeds at both origin and
-   edge, then repeat validation.
-6. Take and verify a post-launch Restic snapshot.
+1. revalidated certificate coverage, remaining validity, backup, artifact,
+   destination, rollback, and unaffected sites;
+2. created one proxied Cloudflare record for the canonical hostname;
+3. verified Full (Strict), redirects, routes, custom 404, headers, caching, and
+   unchanged HTML at the edge;
+4. added scoped HSTS only after origin and edge HTTPS passed;
+5. achieved 100/100/100/100 Lighthouse scores on mobile and desktop;
+6. passed live desktop/mobile overflow and axe checks on all 14 routes; and
+7. restored and verified the post-launch artifact and certificate from Restic.
+
+[Milestone 16C](MILESTONE_16C_PRODUCTION_ACTIVATION.md) records the production
+evidence and renewal follow-up.
 
 No `www.quireforge.jamesjennison.net` record, analytics, GitHub integration,
 scheduled build, persistent runtime, reverse proxy, database, or unrelated DNS
@@ -100,13 +97,11 @@ change is part of this plan.
 
 ## Rollback
 
-Before first public DNS, rollback removes only the staged QuireForge artifact
-and restores the recorded Webuzo placeholder/domain state under explicit
-approval. After launch, application rollback atomically restores the retained
-previous QuireForge document root, validates the exact hostname and unrelated
-sites, and preserves the failed release for diagnosis. If the origin itself is
-unusable, a separately approved Cloudflare rollback removes only the
-QuireForge record; it does not alter the apex, mail, status, or other projects.
+After launch, application rollback atomically restores the retained previous
+QuireForge artifact, validates the exact hostname and unrelated sites, and
+preserves the failed release for diagnosis. If the origin is unusable, the
+Cloudflare rollback uniquely re-resolves and removes only the QuireForge
+record; it does not alter the apex, mail, status, or other projects.
 
 Target recovery time is under 15 minutes after a rollback decision, excluding
 external DNS cache expiry when a DNS rollback is required.

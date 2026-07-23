@@ -120,6 +120,7 @@ for (const htmlFile of htmlFiles) {
 const headers = await readFile(join(distRoot, ".htaccess"), "utf8");
 for (const directive of [
   "Content-Security-Policy",
+  'Strict-Transport-Security "max-age=31536000"',
   "Permissions-Policy",
   "Referrer-Policy",
   "X-Content-Type-Options",
@@ -130,10 +131,15 @@ for (const directive of [
   if (!headers.includes(directive))
     errors.push(`missing Apache deployment directive: ${directive}`);
 }
-if (headers.includes("Strict-Transport-Security")) {
-  errors.push(
-    "HSTS must remain disabled until the production hostname is verified",
-  );
+if (
+  headers.includes("includeSubDomains") ||
+  /\bpreload\b/i.test(
+    headers
+      .split("\n")
+      .find((line) => line.includes("Strict-Transport-Security")) ?? "",
+  )
+) {
+  errors.push("HSTS must remain scoped to the approved QuireForge hostname");
 }
 
 for (const file of allFiles) {
