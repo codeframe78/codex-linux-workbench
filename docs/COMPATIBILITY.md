@@ -18,9 +18,9 @@ the real toolchain rather than inferred from documentation alone:
 | AppImage release basename      | `QuireForge`                               | Project release policy; verify the final workflow-renamed artifact                         |
 | Application identifier         | `io.github.codeframe78.QuireForge`         | Verified as the running GTK/D-Bus application identity on Wayland                          |
 | XDG directory leaf             | `quireforge`                               | Verified with isolated temporary XDG data; no personal persistent application data created |
-| GitHub repository              | `codeframe78/quireforge`                   | Connected and renamed in place                                                             |
-| Production website             | `https://quireforge.jamesjennison.net`     | Confirmed target; DNS/TLS present, site not deployed                                       |
-| Website host                   | Cloudflare Pages                           | Public and owner-mediated account capabilities reviewed; project setup pending             |
+| GitHub repository              | `James-Jennison/quireforge`                | Private source location; not a public website link                                         |
+| Production website             | `https://quireforge.jamesjennison.net`     | Confirmed target; no public DNS or deployment                                              |
+| Website host                   | Webuzo-managed Apache behind Cloudflare    | Architecture approved; domain, document root, and staging remain approval-gated             |
 
 Tauri, Cargo, React, TypeScript, Vite, and Astro configuration now consume the
 applicable identity contracts. Package installation, desktop-entry output,
@@ -217,12 +217,14 @@ selected sandbox before saving an association or starting a task.
 
 ## Website-host compatibility
 
-The static Astro design is compatible with Cloudflare Pages static output,
-preview deployments, custom domains, headers, and redirects. Account-level
-inspection is complete; project-specific GitHub integration remains pending.
-See the [Cloudflare audit](CLOUDFLARE-PAGES-CAPABILITY-AUDIT.md).
+The static Astro design produces a Webuzo-compatible artifact with a scoped
+Apache `.htaccess`. Read-only discovery confirmed Webuzo 4.7.4, Apache 2.4.68,
+the `jamesjen` site user, active Restic scheduling, Cloudflare Full (Strict),
+wildcard edge coverage, and no existing QuireForge domain, document root, DNS
+record, or deployed content. See [Webuzo Deployment](WEBUZO-DEPLOYMENT.md).
 
-GitHub Pages remains disabled and is not a production fallback.
+GitHub Pages and Cloudflare Pages remain disabled and are not production
+fallbacks.
 
 ## Known discovery limitations
 

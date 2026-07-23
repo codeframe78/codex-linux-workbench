@@ -2,17 +2,17 @@
 
 - Audit date: 2026-07-19
 - Production target: `https://quireforge.jamesjennison.net`
-- Status: public documentation, DNS delegation, and owner-mediated read-only
-  account audit complete; project creation remains approval-gated
+- Status: historical capability audit; the uncreated Pages hosting plan was
+  superseded by [ADR 0024](DECISIONS/0024-webuzo-static-website-hosting.md)
 - External changes made by Codex: none; the owner moved authoritative DNS to
   Cloudflare during the audit
 
 ## Decision summary
 
-Cloudflare Pages is the selected production host for QuireForge's static Astro
-website. The expected incremental hosting cost is zero when the site uses only
-static assets. Static asset requests are documented as free and unlimited on
-free and paid plans.
+This audit established that Cloudflare Pages could host the static Astro site,
+but no Pages project was created. The owner later selected Webuzo as the origin
+host. The findings below are retained as historical evidence and are not an
+active deployment procedure.
 
 ## Public DNS migration state
 

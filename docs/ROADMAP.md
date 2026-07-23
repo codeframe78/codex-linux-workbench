@@ -18,9 +18,10 @@ GitHub repository identity, original local working-copy path, and branding
 assets are handled as separately verified and approval-gated migration steps.
 
 The working copy moved through a controlled Codex-session handoff to
-`/mnt/faststorage/quireforge`. The existing GitHub repository was renamed in
-place to `codeframe78/quireforge`; neither operation authorized a push, merge,
-website deployment, or release.
+`/mnt/faststorage/quireforge`. The existing GitHub repository was first renamed
+in place and was later transferred to the private
+`James-Jennison/quireforge` organization location. None of those operations
+authorized a push, public source link, website deployment, or release.
 
 Migration status: the tracked identity contract, authoritative naming audit,
 in-place GitHub repository rename, local working-copy handoff, and core vector
@@ -29,7 +30,7 @@ repository guidance, contribution/security/conduct/support policies, issue and
 pull-request templates, dependency automation, and initial repository CI. The
 work through Milestone 6 is merged on `main`. Milestone 2 added the local static
 website, production web exports, and automated website quality gates without
-creating a Cloudflare project or deployment. Milestone 3 added the locally verified Tauri
+creating a hosting project or deployment. Milestone 3 added the locally verified Tauri
 desktop foundation, narrow typed IPC contract, Linux app icons, and desktop
 quality gates without producing an installable package. Milestone 4 added the
 versioned Codex boundary, supervised app-server probe, normalized model catalog,
@@ -89,7 +90,7 @@ feature prerequisites before that control is implemented.
 | --------: | ----------------------------------------------------------------- | ------------ | ------------------------------------------------------------------- |
 |         0 | Existing project and feasibility discovery                        | Very large   | Complete; merged to `main`                                          |
 |         1 | QuireForge rename, move, GitHub migration, and governance closure | Medium       | Complete; merged to `main`                                          |
-|         2 | QuireForge brand and Cloudflare website foundation                | Large        | Complete; merged to `main`; not deployed                            |
+|         2 | QuireForge brand and static website foundation                    | Large        | Complete; merged to `main`; not deployed                            |
 |         3 | Desktop scaffold consolidation                                    | Large        | Complete; merged to `main`; not packaged                            |
 |         4 | Codex process adapter and contracts                               | Very large   | Complete; merged to `main`                                          |
 |         5 | Authentication and onboarding                                     | Medium       | Complete; merged to `main`                                          |
@@ -103,12 +104,12 @@ feature prerequisites before that control is implemented.
 |        13 | Integration discovery and compatibility                           | Very large   | Complete through 13B; verified locally                              |
 |        14 | Integration Center and installation workflows                     | Very large   | Complete through 14C; merged and verified on `main`                 |
 |        15 | File previews and desktop integration                             | Large        | Planned                                                             |
-|        16 | Complete Cloudflare Pages website                                 | Very large   | Planned                                                             |
+|        16 | Complete Webuzo-hosted static website                              | Very large   | 16A complete locally; 16B origin staging approval-gated               |
 |        17 | Scheduled tasks and advanced supported features                   | Medium–Large | Planned/dependency-gated                                            |
 |        18 | Agent-directed model and reasoning selection                      | Large        | Planned/dependency-gated                                            |
 |        19 | Security, accessibility, and performance hardening                | Very large   | Planned                                                             |
 |        20 | Packaging and release automation                                  | Large        | Planned                                                             |
-|        21 | Cloudflare Pages production deployment and beta release           | Very large   | Planned/approval-gated                                              |
+|        21 | Beta package publication and download activation                  | Very large   | Planned/approval-gated                                              |
 
 ## Milestone definitions
 
@@ -543,13 +544,22 @@ release, deployment, or hosting change was made.
 Add safe previews, drag/drop and attachments, notifications, editor/open-with,
 and Wayland/X11 verification.
 
-### 16 — Complete Cloudflare Pages Website
+### 16 — Complete the Webuzo-Hosted Static Website
 
-Build Home, Features, Integrations, Downloads, Installation, Documentation,
-Compatibility, Roadmap, Changelog, Security/Privacy, Contributing, FAQ,
-Troubleshooting, About, authentic screenshots, and comprehensive
-production-origin/responsive/accessibility validation. Build a verified static
-artifact and deploy only to separately approved non-production staging.
+Milestone 16A reconciles Home, Features, Integrations, Downloads, Installation,
+Documentation, Compatibility, Roadmap, Releases, Security/Privacy, Development,
+FAQ, Troubleshooting, and About for a public site backed by private source. It
+retains the approved design, removes private repository/activity links,
+supersedes the unimplemented Cloudflare Pages plan, and produces a verified
+Apache-compatible static artifact.
+
+Milestone 16B separately creates the exact Webuzo subdomain and isolated
+document root after approval, verifies backup and origin SSL, and deploys only
+to origin-only staging with no public DNS. Milestone 16C separately activates
+the one approved proxied Cloudflare hostname after owner review, then performs
+production-origin, responsive, accessibility, performance, header, artifact,
+backup, and rollback validation. Each submilestone retains its own approval and
+rollback gate.
 
 ### 17 — Scheduled Tasks and Advanced Features
 
@@ -597,13 +607,14 @@ Produce AppImage and Debian packages on an appropriate baseline, checksums,
 release workflows, install/upgrade/uninstall tests, and website download data.
 Do not publish a release without approval.
 
-### 21 — Cloudflare Pages Production Deployment and Beta Release
+### 21 — Beta Package Publication and Download Activation
 
-Run final website/package QA; confirm project, custom domain, artifact, DNS
-cutover, and rollback; request approval for Cloudflare production deployment;
-verify DNS, HTTPS, headers, live assets, the unaffected main site, and rollback;
-then request separate beta-release approval and verify downloads and checksums.
-Deployment and release remain independently approval-gated.
+Run final package and supported-platform QA; confirm the approved distribution
+location, release artifact, checksums, provenance, download data, and rollback;
+then request beta-publication approval. Update the already hosted website only
+with the approved package metadata and verify downloads, installation guidance,
+known limitations, and checksums. Website updates and application release
+publication remain independently approval-gated.
 
 ## Forecast policy
 

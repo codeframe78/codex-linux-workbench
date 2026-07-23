@@ -748,12 +748,15 @@ consume layered CSS tokens and approved vector/raster brand exports. Screenshots
 and compatibility data are curated release assets; local project, connector,
 and account data never enter the site build.
 
-Production is `https://quireforge.jamesjennison.net` on Cloudflare Pages.
-GitHub owns source, validation, issues, and release binaries; GitHub Pages
-remains disabled. Cloudflare is authoritative DNS. The deployment adapter
-builds a static artifact, creates isolated previews, applies version-controlled
-headers/redirects, and promotes only an approved production-branch deployment.
-DNS cutover is independently approval-gated and recoverable. The generated
+Production is `https://quireforge.jamesjennison.net` on a Webuzo-managed
+Apache origin, with Cloudflare retained as authoritative DNS and the proxied
+TLS/cache edge. Source, validation, issues, and development activity remain
+private; GitHub Pages and Cloudflare Pages remain disabled. The deployment
+workflow builds outside public storage, records a per-file artifact manifest,
+uses origin-only staging, applies a version-controlled Apache `.htaccess`, and
+promotes only an exact approved artifact to the Webuzo-reported document root.
+Domain creation, staging, DNS cutover, and production remain independently
+approval-gated and recoverable. The generated
 artifact is checked for routes, links, assets, canonical metadata, disclaimers,
 inline code, and version-controlled headers before browser tests exercise its
 desktop/mobile structure, themes, overflow, and accessibility baseline.
@@ -777,8 +780,8 @@ Most tests require neither model calls nor third-party authorization.
 - Exact frontend state/query libraries.
 - Whether repository-scoped integration settings should be edited directly or
   only through Codex-supported configuration RPCs.
-- Cloudflare Git integration versus protected GitHub Actions direct upload,
-  pending project-level permission review.
+- Long-term manual artifact promotion versus a separately approved
+  least-privilege protected deployment workflow.
 - Functional validation that the selected Tauri, GTK, desktop-entry, D-Bus,
   and packaging toolchain versions preserve the canonical application ID and
   reverse-DNS desktop filename.

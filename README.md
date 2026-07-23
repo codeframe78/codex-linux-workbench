@@ -13,8 +13,8 @@
 > or distributed by OpenAI. QuireForge is an unofficial native Linux workspace
 > for Codex.
 
-QuireForge is an early-stage open-source project building a native graphical
-Codex workspace for Linux. It works toward a direct, local-first project model:
+QuireForge is an early-stage privately developed project building a native
+graphical Codex workspace for Linux. It works toward a direct, local-first project model:
 user-selected directories remain in place and Codex operates against those
 original directories through supported interfaces. The original Codex
 discovery, QuireForge identity, governance, and the local static website
@@ -80,8 +80,9 @@ explicit catalog/health refresh, and native-constructed connector mentions on
 new turns. URLs, skill paths, MCP names, and `app://` paths remain native-only;
 unsupported generic configuration, plugin enablement, connector installation
 RPCs, MCP management, and repair paths stay unavailable.
-Cloudflare Pages is the selected production host, but the site has not been
-deployed. There is no application package to install yet.
+Webuzo is the selected static origin host, with Cloudflare retained as the DNS,
+TLS, and cache edge. The site has not been deployed and there is no application
+package to install yet. The repository and development activity remain private.
 
 ## Project status
 
@@ -131,8 +132,10 @@ deployed. There is no application package to install yet.
 - [Compatibility](docs/COMPATIBILITY.md)
 - [Feature parity](docs/FEATURE-PARITY.md)
 - [Threat model](docs/THREAT-MODEL.md)
-- [Cloudflare Pages capability audit](docs/CLOUDFLARE-PAGES-CAPABILITY-AUDIT.md)
-- [Cloudflare Pages deployment](docs/CLOUDFLARE-PAGES-DEPLOYMENT.md)
+- [Historical Cloudflare Pages capability audit](docs/CLOUDFLARE-PAGES-CAPABILITY-AUDIT.md)
+- [Webuzo deployment](docs/WEBUZO-DEPLOYMENT.md)
+- [Webuzo static-hosting decision](docs/DECISIONS/0024-webuzo-static-website-hosting.md)
+- [Milestone 16A website reconciliation](docs/MILESTONE_16A_WEBSITE_RECONCILIATION.md)
 - [Website architecture](docs/WEBSITE.md)
 - [Building](docs/BUILDING.md)
 - [Testing](docs/TESTING.md)
@@ -161,7 +164,7 @@ guaranteed public catalog.
 
 ## Permanent identity
 
-The repository is `codeframe78/quireforge`. Future application and
+The private repository is `James-Jennison/quireforge`. Future application and
 packaging work must use `quireforge` for the executable and Debian package,
 `QuireForge` for the desktop display name and AppImage basename, and
 `io.github.codeframe78.QuireForge` as the application identifier. Its syntax is
@@ -174,10 +177,12 @@ The canonical desktop entry is
 
 The production website target is
 `https://quireforge.jamesjennison.net`, hosted as a static Astro site on
-Cloudflare Pages. Cloudflare is authoritative DNS. GitHub remains the source,
-CI, issue, and release host. GitHub Pages is disabled and is not the production
-host. The website source is under `apps/website/`; project creation, DNS, and
-deployment remain separately approval-gated.
+Webuzo. Cloudflare remains the authoritative DNS, proxied TLS, and cache edge.
+The source repository, CI, issues, and development activity remain private and
+are not linked from the public artifact. GitHub Pages and Cloudflare Pages are
+disabled and are not production fallbacks. The website source is under
+`apps/website/`; domain creation, DNS, SSL confirmation, staging, and deployment
+remain separately approval-gated.
 
 ## Website development
 
