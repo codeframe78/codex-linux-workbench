@@ -34,6 +34,10 @@ released a usable application.
   caching, verified backup/restore, and public desktop/mobile quality checks.
   No `www`, mail, wildcard, analytics, public source, or unrelated DNS record
   was added.
+- Enrolled only `quireforge.jamesjennison.net` in Webuzo-managed Let's Encrypt
+  Automatic SSL. The canonical-only certificate is trusted through 2026-10-21,
+  its next renewal is registered for 2026-09-20, and the existing daily Webuzo
+  renewal job plus pre/post Restic checkpoints were verified.
 - Sanitized owner-mediated Cloudflare account audit covering the Free plan,
   Workers & Pages availability, DNS, managed TLS, and security settings.
 - ADR 0006 selecting Cloudflare Pages as the production website host and

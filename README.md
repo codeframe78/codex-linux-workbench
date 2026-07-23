@@ -93,8 +93,8 @@ install yet. The repository and development activity remain private.
 - Website: the Astro site builds, passes local responsive/accessibility checks,
   and is publicly deployed at `https://quireforge.jamesjennison.net` through
   Webuzo and Cloudflare. Live desktop/mobile accessibility and Lighthouse
-  validation pass; automatic origin-certificate renewal remains an operational
-  follow-up.
+  validation pass. The canonical hostname is enrolled in Webuzo-managed
+  Automatic SSL with a verified daily renewal job.
 - Integration support: runtime compatibility retains Codex CLI 0.144.6
   fixtures and now includes a reviewed 0.145.0 integration schema subset.
   Account status and Codex-managed authentication are implemented; the 13A
@@ -143,6 +143,7 @@ install yet. The repository and development activity remain private.
 - [Milestone 16A website reconciliation](docs/MILESTONE_16A_WEBSITE_RECONCILIATION.md)
 - [Milestone 16B origin-only staging](docs/MILESTONE_16B_ORIGIN_STAGING.md)
 - [Milestone 16C production activation](docs/MILESTONE_16C_PRODUCTION_ACTIVATION.md)
+- [Milestone 16D automatic SSL enrollment](docs/MILESTONE_16D_AUTOMATIC_SSL.md)
 - [Website architecture](docs/WEBSITE.md)
 - [Building](docs/BUILDING.md)
 - [Testing](docs/TESTING.md)

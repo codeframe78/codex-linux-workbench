@@ -104,7 +104,7 @@ feature prerequisites before that control is implemented.
 |        13 | Integration discovery and compatibility                           | Very large   | Complete through 13B; verified locally                              |
 |        14 | Integration Center and installation workflows                     | Very large   | Complete through 14C; merged and verified on `main`                 |
 |        15 | File previews and desktop integration                             | Large        | Planned                                                             |
-|        16 | Complete Webuzo-hosted static website                              | Very large   | Complete through 16C; public production active; certificate renewal follow-up |
+|        16 | Complete Webuzo-hosted static website                              | Very large   | Complete through 16D; production and automatic origin TLS renewal active |
 |        17 | Scheduled tasks and advanced supported features                   | Medium–Large | Planned/dependency-gated                                            |
 |        18 | Agent-directed model and reasoning selection                      | Large        | Planned/dependency-gated                                            |
 |        19 | Security, accessibility, and performance hardening                | Very large   | Planned                                                             |
@@ -565,8 +565,10 @@ responsive, accessibility, performance, header, artifact, backup, and rollback
 validation. That activation is complete: public DNS, Full (Strict), scoped
 HSTS, live route/accessibility checks, 100/100/100/100 mobile and desktop
 Lighthouse results, and post-launch restore verification all passed. Automatic
-origin-certificate renewal enrollment remains a separately approval-gated
-operational follow-up.
+origin-certificate renewal enrollment then completed under separately approved
+Milestone 16D. The canonical-only certificate, Webuzo ACME state, daily renewal
+job, next-renewal registration, and pre/post Restic checkpoints all passed
+validation.
 
 ### 17 — Scheduled Tasks and Advanced Features
 

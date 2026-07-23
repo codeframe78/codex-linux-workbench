@@ -1,8 +1,8 @@
 # Webuzo Deployment
 
 Status: production active through Webuzo and one proxied Cloudflare record;
-origin-certificate renewal enrollment and push remain separately
-approval-gated.
+canonical-only Automatic SSL enrollment is active, while push remains
+separately approval-gated.
 
 ## Verified origin-staging state
 
@@ -17,14 +17,15 @@ Read-only discovery on 2026-07-22 established:
 | Webuzo user | `jamesjen` |
 | Document root | `/home/jamesjen/quireforge.jamesjennison.net`; Webuzo-confirmed and isolated |
 | Origin artifact | 26-file HSTS-enabled Astro static build deployed from the approved source |
-| Origin certificate | Prior valid certificate, chain, and matching key recovered from encrypted backup and installed through Webuzo after separate approval; trusted hostname validation passes and coverage remains valid through 2026-10-17 |
+| Origin certificate | Webuzo-managed Let's Encrypt certificate for only the canonical hostname; trusted validation passes and coverage remains valid through 2026-10-21 |
 | Cloudflare | Active zone, one proxied QuireForge record, Full (Strict), Always Use HTTPS, universal wildcard edge coverage |
 | Cloudflare minimum TLS | TLS 1.0 zone setting; any zone-wide hardening requires separate cross-site approval |
 | Backups | Scheduled Restic units active; staging, TLS-repair, pre-launch, and production checkpoints verified through certificate/artifact restores and full repository checks |
 
-The public site is active. The origin certificate is valid through 2026-10-17,
-but it is manually installed and has no current matching ACME directory.
-Automatic renewal enrollment is the remaining SSL operations follow-up.
+The public site is active. The canonical hostname has a matching Webuzo ACME
+directory, a registered 2026-09-20 next-renewal time, and the existing daily
+Webuzo renewal job. Milestone 16D verified pre/post-enrollment backups without
+adding DNS aliases or changing Cloudflare.
 
 ## Build contract
 
@@ -89,7 +90,8 @@ After separate staging acceptance and production approval, Milestone 16C:
 7. restored and verified the post-launch artifact and certificate from Restic.
 
 [Milestone 16C](MILESTONE_16C_PRODUCTION_ACTIVATION.md) records the production
-evidence and renewal follow-up.
+evidence. [Milestone 16D](MILESTONE_16D_AUTOMATIC_SSL.md) records the completed
+Automatic SSL enrollment and renewal validation.
 
 No `www.quireforge.jamesjennison.net` record, analytics, GitHub integration,
 scheduled build, persistent runtime, reverse proxy, database, or unrelated DNS

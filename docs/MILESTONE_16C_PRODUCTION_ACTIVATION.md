@@ -4,7 +4,8 @@
 - Date: 2026-07-22
 - Production URL: `https://quireforge.jamesjennison.net`
 - Public repository link: None
-- Remaining operational follow-up: Origin-certificate renewal enrollment
+- Subsequent operational milestone: Automatic SSL enrollment completed in
+  [Milestone 16D](MILESTONE_16D_AUTOMATIC_SSL.md)
 
 ## Outcome
 
@@ -48,12 +49,13 @@ returns Cloudflare edge addresses rather than the origin address. The public
 edge and direct origin both pass trusted certificate validation, and
 Cloudflare's Full (Strict) mode remains active.
 
-The installed origin certificate covers the approved hostname and is valid
-through 2026-10-17. It is currently a manually installed Webuzo certificate:
-there is no matching active ACME directory, so automatic origin renewal is not
-yet verified. No certificate issuance, renewal, replacement, or revocation was
-authorized or performed during production activation. Renewal enrollment must
-be completed under a separate approval well before expiry.
+At production activation, the installed origin certificate covered the
+approved hostname and was valid through 2026-10-17. It was a manually installed
+Webuzo certificate without a matching active ACME directory. No certificate
+issuance, renewal, replacement, or revocation was authorized or performed
+during Milestone 16C. The owner subsequently approved and completed
+[Milestone 16D](MILESTONE_16D_AUTOMATIC_SSL.md), which enrolled the canonical
+hostname in Webuzo-managed Automatic SSL.
 
 The zone-wide minimum TLS version remains 1.0 because changing it could affect
 unrelated hostnames and was outside the approved domain-specific scope.
@@ -147,9 +149,10 @@ rollback decision is under 15 minutes, excluding external resolver caching.
 
 ## Remaining approval gates
 
-The public website is active. These actions remain separately approval-gated:
+The public website is active. Automatic origin-certificate renewal enrollment
+was subsequently completed in Milestone 16D. These actions remain separately
+approval-gated:
 
-- enroll or issue an automatically renewable origin certificate;
 - change the zone-wide minimum TLS version;
 - add a `www`, mail, wildcard, or other QuireForge record;
 - add analytics or a contact form;
