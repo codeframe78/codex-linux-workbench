@@ -50,6 +50,25 @@ before release. QuireForge does not directly use the affected
 `glib::VariantStrIter`. The audit still denies every new warning rather than
 silencing an advisory category.
 
+### 2026-08-14 GTK runtime migration spike
+
+The follow-up dependency remediation removed every Node audit finding and
+updated the newly reported `event-listener` advisory. The remaining `glib`
+0.18 exception was reassessed separately rather than widened or silently
+accepted. The current Tauri 2.11.5 Linux graph resolves through Wry 0.55.1,
+GTK3, and WebKitGTK; the newer Wry 0.56.1 still declares the same GTK3/
+WebKitGTK Linux webview dependencies. QuireForge also directly uses GTK3 and
+WebKitGTK for its local-only M58 controlled-browser fixture, so a standalone
+`glib` 0.20+ update would split incompatible GTK type families and cannot be
+treated as a patch update.
+
+This remains a bounded release risk, not a license to add RustSec ignores. A
+dedicated migration may begin only when a Tauri-supported Linux runtime removes
+the GTK3 graph, or when a separately reviewed redesign can remove QuireForge's
+direct M58 GTK3/WebKitGTK use while preserving its local-only, no-network,
+ephemeral custom-scheme contract. Before any public release, re-run the exact
+audit and reassess those two conditions.
+
 Milestone 21B performed the required pre-publication refresh on 2026-07-23. The
 pinned auditor scanned all 503 locked crates against 1,169 current advisories
 and reported zero unaccepted vulnerability or warning. The same 17 explicit
