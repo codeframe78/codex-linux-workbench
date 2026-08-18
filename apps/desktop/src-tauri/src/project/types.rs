@@ -1419,3 +1419,37 @@ pub struct DurableSourceSnapshot {
     pub sources: Vec<DurableSourceSummary>,
     pub diagnostic_code: Option<DurableSourceDiagnosticCode>,
 }
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ArtifactReferenceState {
+    Active,
+    Deleted,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ArtifactReferenceProjectRequest {
+    pub project_id: String,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ArtifactReferenceSummary {
+    pub reference_id: String,
+    pub project_id: String,
+    pub task_id: Option<String>,
+    pub artifact_id: String,
+    pub artifact_sha256: String,
+    pub artifact_class: String,
+    pub display_label: String,
+    pub state: ArtifactReferenceState,
+    pub created_at_ms: i64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ArtifactReferenceSnapshot {
+    pub schema_version: u16,
+    pub references: Vec<ArtifactReferenceSummary>,
+}

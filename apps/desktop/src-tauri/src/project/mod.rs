@@ -25,8 +25,9 @@ use storage::{
 };
 pub(crate) use storage::{StoredConversationReference, StoredTerminalSession};
 use types::{
-    DirectoryAccessibilityState, DirectorySummary, DurableSourceArtifactPrepareRequest,
-    DurableSourceConfirmRequest, DurableSourceDeleteConfirmRequest, DurableSourceDiagnosticCode,
+    ArtifactReferenceProjectRequest, ArtifactReferenceSnapshot, DirectoryAccessibilityState,
+    DirectorySummary, DurableSourceArtifactPrepareRequest, DurableSourceConfirmRequest,
+    DurableSourceDeleteConfirmRequest, DurableSourceDiagnosticCode,
     DurableSourceFilePrepareRequest, DurableSourceManualPrepareRequest, DurableSourcePreparation,
     DurableSourceProjectRequest, DurableSourceReadRequest, DurableSourceSnapshot,
     DurableSourceSummary, GitSummary, LocalReviewActivityPresentationEvidencePreview,
@@ -2118,6 +2119,33 @@ impl ProjectService {
                 sources: Vec::new(),
                 diagnostic_code: Some(DurableSourceDiagnosticCode::ProjectUnavailable),
             },
+        }
+    }
+
+    pub fn artifact_references(
+        &self,
+        request: ArtifactReferenceProjectRequest,
+    ) -> ArtifactReferenceSnapshot {
+        let repository = match self.repository.lock() {
+            Ok(value) => value,
+            Err(_) => {
+                return ArtifactReferenceSnapshot {
+                    schema_version: 1,
+                    references: Vec::new(),
+                }
+            }
+        };
+        let Some(repository) = repository.as_ref() else {
+            return ArtifactReferenceSnapshot {
+                schema_version: 1,
+                references: Vec::new(),
+            };
+        };
+        ArtifactReferenceSnapshot {
+            schema_version: 1,
+            references: repository
+                .artifact_references_for_project(&request.project_id)
+                .unwrap_or_default(),
         }
     }
 

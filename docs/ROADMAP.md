@@ -1822,6 +1822,9 @@ and deletion flow exactly; no new source type, upload, filesystem access,
 provider path, or execution authority is introduced.
 The second delivery slice gives that existing surface Work-specific Studio
 language while preserving its durable-source controls and Code overlay.
+The third delivery slice defines a native-bound artifact-reference contract for
+future project/task-scoped Studio inventory; it stores metadata only and keeps
+M48 artifacts transient and independently expiring.
 
 ### 66 — Context and Authority Ledger
 
