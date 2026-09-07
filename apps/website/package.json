@@ -21,7 +21,7 @@
     "validate:dist": "node scripts/validate-dist.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.3",
+    "@astrojs/sitemap": "3.7.4",
     "astro": "7.2.1"
   },
   "devDependencies": {
