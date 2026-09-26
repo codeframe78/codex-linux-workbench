@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Keep the release build's high-write paths off /tmp.  This host mounts /tmp
-# as tmpfs, where a large linker output can fail with SIGBUS once RAM and swap
-# backing are exhausted.
+# Keep the release build's high-write paths on the dedicated NVMe build root so
+# packaging does not compete with desktop temporary storage or depend on the
+# host's current /tmp mount policy.
 umask 077
 
 repository_root="$(git rev-parse --show-toplevel)"
@@ -12,12 +12,28 @@ if [[ "$(pwd -P)" != "$(cd "$repository_root" && pwd -P)" ]]; then
   exit 1
 fi
 
+is_protected_build() {
+  [[ ${HEAVY_BUILD_ACTIVE:-0} == 1 ]] \
+    || grep -q '/build\.slice/' /proc/self/cgroup
+}
+
+# GitHub Actions retains its existing workflow.  On the owner workstation,
+# enter the protected user slice before Docker performs the release build.
+if [[ ${CI:-} != true ]] && ! is_protected_build; then
+  if heavy_build_runner=$(command -v heavy-build 2>/dev/null); then
+    exec "$heavy_build_runner" -- "$repository_root/scripts/run_linux_package_container.sh" "$@"
+  fi
+  printf '%s\n' 'heavy-build is required for local QuireForge package builds on this workstation.' >&2
+  exit 69
+fi
+
 readonly package_build_root_file="$repository_root/packaging/linux/package-build-root"
 [[ -f "$package_build_root_file" && ! -L "$package_build_root_file" ]] || {
   echo "Trusted QuireForge package-build root definition is unavailable." >&2
   exit 1
 }
-readonly build_root="$(<"$package_build_root_file")"
+build_root="$(<"$package_build_root_file")"
+readonly build_root
 [[ "$build_root" == /* && "$build_root" != / ]] || {
   echo "Trusted QuireForge package-build root must be an absolute non-root path." >&2
   exit 1
@@ -108,7 +124,27 @@ mkdir -p \
   "$cache_root/pnpm-store" \
   "$cache_root/sandbox-sources"
 
+docker_resource_args=()
+docker_build_resource_args=()
+if is_protected_build; then
+  # Docker-managed containers do not inherit the user build.slice limits from
+  # the client process.  Apply the equivalent hard RAM and swap ceilings to the
+  # container that performs the native Tauri/Rust compilation.
+  docker_resource_args=(
+    --cgroup-parent=heavy-build-containers.slice
+    --memory=48g
+    --memory-swap=72g
+    --pids-limit=4096
+  )
+  # BuildKit interprets this option as a raw cgroupfs path even when Docker's
+  # runtime driver is systemd, so use the expanded slice hierarchy here.
+  docker_build_resource_args=(
+    --cgroup-parent=heavy.slice/heavy-build.slice/heavy-build-containers.slice
+  )
+fi
+
 docker build \
+  "${docker_build_resource_args[@]}" \
   --file packaging/linux/Dockerfile \
   --tag "$builder_image" \
   packaging/linux
@@ -116,6 +152,7 @@ docker build \
 docker run \
   --rm \
   --init \
+  "${docker_resource_args[@]}" \
   --user "$(id -u):$(id -g)" \
   --volume "$repository_root:/workspace" \
   --volume "$cache_root:/cache" \
